@@ -1,5 +1,7 @@
+#!/usr/bin/env bash
+
 # Fail on any command.
-set -eux pipefail
+set -euxo pipefail
 
 # Install ZSH
 sudo apt install -y git-core zsh curl
