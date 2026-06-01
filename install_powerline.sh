@@ -1,13 +1,22 @@
+#!/usr/bin/env bash
+
 # Fail on any command.
-set -eux pipefail
+set -euxo pipefail
 
 # Install Powerline for VIM.
-sudo apt install -y python3-pip
-pip3 install --user powerline-status
+sudo apt update
+sudo apt install -y python3.12-venv fonts-powerline
+
+mkdir -p ~/.venvs
+if [ ! -d ~/.venvs/powerline ]; then
+	python3 -m venv ~/.venvs/powerline
+fi
+~/.venvs/powerline/bin/pip install powerline-status
+
 sudo cp configs/.vimrc ~/.vimrc
-sudo apt install -y fonts-powerline
 
 # Install Patched Font
-mkdir ~/.fonts
+mkdir -p ~/.fonts
 sudo cp -a fonts/. ~/.fonts/
-fc-cache -vf ~/.fonts/
+
+fc-cache -fv
